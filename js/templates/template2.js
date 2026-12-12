@@ -1,3 +1,4 @@
+
 export function drawTemplate2({
     ctx, canvas, templateImage, backgroundImage,
     quote, name, quoteSize, nameSize, getLines
@@ -15,7 +16,6 @@ export function drawTemplate2({
         ctx.restore();
     }
 
-    // Quote is centered in the red panel, below the quotation-mark graphic.
     const panelLeft = 532;
     const panelWidth = 548;
     const centerX = panelLeft + panelWidth / 2;
@@ -31,11 +31,21 @@ export function drawTemplate2({
     let lines = [];
 
     if (quoteText) {
-        lines = getLines(ctx, quoteText, `700 ${fittedSize}px Arial`, quoteMaxWidth);
+        lines = getLines(
+            ctx,
+            quoteText,
+            `700 ${fittedSize}px "Montserrat"`,
+            quoteMaxWidth
+        );
 
         while (fittedSize > 20 && lines.length * fittedSize * 1.35 > quoteAreaHeight) {
             fittedSize--;
-            lines = getLines(ctx, quoteText, `700 ${fittedSize}px Arial`, quoteMaxWidth);
+            lines = getLines(
+                ctx,
+                quoteText,
+                `700 ${fittedSize}px "Montserrat"`,
+                quoteMaxWidth
+            );
         }
     }
 
@@ -51,17 +61,17 @@ export function drawTemplate2({
     ctx.fillStyle = "#fff";
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    ctx.font = `700 ${fittedSize}px Arial`;
+    ctx.font = `700 ${fittedSize}px "Montserrat"`;
 
     lines.forEach(line => {
         ctx.fillText(line, centerX, y);
         y += lineHeight;
     });
 
-    // Source sits directly beneath the existing horizontal divider.
+    // Source uses Glacial Indifference.
     if (sourceText) {
         const sourceSize = Math.max(13, Math.min(nameSize, 26));
-        ctx.font = `400 ${sourceSize}px Arial`;
+        ctx.font = `400 ${sourceSize}px "Glacial Indifference"`;
         ctx.textAlign = "center";
         ctx.fillText(sourceText, centerX, 1118, 470);
     }
