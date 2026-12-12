@@ -1,11 +1,17 @@
+
 export function drawTemplate1({
     ctx, canvas, templateImage, backgroundImage,
-    quote, name, quoteSize, nameSize, getLines
+    quote, name, quoteSize, nameSize, getLines,
+    imagePosition = { x: 0, y: 0 }
 }) {
     const box = { x: 108, y: 930, width: 864, height: 342 };
 
     if (backgroundImage) {
-        drawCover(ctx, backgroundImage, 0, 0, canvas.width, canvas.height);
+        drawCover(
+            ctx, backgroundImage,
+            0, 0, canvas.width, canvas.height,
+            imagePosition.x, imagePosition.y
+        );
     }
 
     ctx.drawImage(templateImage, 0, 0, canvas.width, canvas.height);
@@ -78,11 +84,16 @@ export function drawTemplate1({
     ctx.restore();
 }
 
-function drawCover(ctx, image, x, y, width, height) {
+function drawCover(ctx, image, x, y, width, height, offsetX = 0, offsetY = 0) {
     const scale = Math.max(width / image.width, height / image.height);
     const drawWidth = image.width * scale;
     const drawHeight = image.height * scale;
-    const drawX = x + (width - drawWidth) / 2;
-    const drawY = y + (height - drawHeight) / 2;
+
+    const minX = width - drawWidth;
+    const minY = height - drawHeight;
+
+    const drawX = x + Math.max(minX, Math.min(0, offsetX)) - minX / 2;
+    const drawY = y + Math.max(minY, Math.min(0, offsetY)) - minY / 2;
+
     ctx.drawImage(image, drawX, drawY, drawWidth, drawHeight);
 }

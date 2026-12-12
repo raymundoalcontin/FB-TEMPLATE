@@ -1,7 +1,8 @@
 
 export function drawTemplate2({
     ctx, canvas, templateImage, backgroundImage,
-    quote, name, quoteSize, nameSize, getLines
+    quote, name, quoteSize, nameSize, getLines,
+    imagePosition = { x: 0, y: 0 }
 }) {
     // Draw Template 2 artwork.
     ctx.drawImage(templateImage, 0, 0, canvas.width, canvas.height);
@@ -12,7 +13,13 @@ export function drawTemplate2({
         ctx.beginPath();
         ctx.rect(0, 0, 532, 1350);
         ctx.clip();
-        drawCover(ctx, backgroundImage, 0, 0, 532, 1350);
+        drawCover(
+            ctx,
+            backgroundImage,
+            0, 0, 532, 1350,
+            imagePosition.x,
+            imagePosition.y
+        );
         ctx.restore();
     }
 
@@ -94,12 +101,19 @@ export function drawTemplate2({
     }
 }
 
-function drawCover(ctx, image, x, y, width, height) {
+function drawCover(ctx, image, x, y, width, height, offsetX = 0, offsetY = 0) {
     const scale = Math.max(width / image.width, height / image.height);
     const drawWidth = image.width * scale;
     const drawHeight = image.height * scale;
-    const drawX = x + (width - drawWidth) / 2;
-    const drawY = y + (height - drawHeight) / 2;
+
+    const maxOffsetX = (drawWidth - width) / 2;
+    const maxOffsetY = (drawHeight - height) / 2;
+
+    const drawX = x + (width - drawWidth) / 2 +
+        Math.max(-maxOffsetX, Math.min(maxOffsetX, offsetX));
+
+    const drawY = y + (height - drawHeight) / 2 +
+        Math.max(-maxOffsetY, Math.min(maxOffsetY, offsetY));
 
     ctx.drawImage(image, drawX, drawY, drawWidth, drawHeight);
 }
