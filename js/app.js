@@ -96,14 +96,15 @@ async function renderCanvas() {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    
+
     const values = getCurrentValues();
-    await document.fonts.load(`700 ${quoteSizeInput.value}px "Montserrat"`);
-    await document.fonts.load(`400 ${nameSizeInput.value}px "Glacial Indifference"`);
 
     if (currentTemplate === 1) {
         drawTemplate1(values);
     } else if (currentTemplate === 2) {
+
+    await document.fonts.load(`700 ${quoteSizeInput.value}px "Montserrat"`);
+    await document.fonts.load(`400 ${nameSizeInput.value}px "Glacial Indifference"`);
         drawTemplate2(values);
     }
 }
