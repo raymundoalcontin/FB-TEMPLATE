@@ -3,10 +3,10 @@ export function drawTemplate2({
     ctx, canvas, templateImage, backgroundImage,
     quote, name, quoteSize, nameSize, getLines
 }) {
-    // Draw the blank Template 2 artwork first.
+    // Draw Template 2 artwork.
     ctx.drawImage(templateImage, 0, 0, canvas.width, canvas.height);
 
-    // The uploaded photo covers only the left panel.
+    // Uploaded background on the left panel.
     if (backgroundImage) {
         ctx.save();
         ctx.beginPath();
@@ -38,8 +38,12 @@ export function drawTemplate2({
             quoteMaxWidth
         );
 
-        while (fittedSize > 20 && lines.length * fittedSize * 1.35 > quoteAreaHeight) {
+        while (
+            fittedSize > 20 &&
+            lines.length * fittedSize * 1.35 > quoteAreaHeight
+        ) {
             fittedSize--;
+
             lines = getLines(
                 ctx,
                 quoteText,
@@ -53,9 +57,15 @@ export function drawTemplate2({
     const totalTextHeight = lines.length * lineHeight;
     let y = quoteTop + (quoteAreaHeight - totalTextHeight) / 2;
 
+    // Draw quote inside its clipping area.
     ctx.save();
     ctx.beginPath();
-    ctx.rect(panelLeft + 25, quoteTop - 10, panelWidth - 50, quoteAreaHeight + 20);
+    ctx.rect(
+        panelLeft + 25,
+        quoteTop - 10,
+        panelWidth - 50,
+        quoteAreaHeight + 20
+    );
     ctx.clip();
 
     ctx.fillStyle = "#fff";
@@ -68,15 +78,20 @@ export function drawTemplate2({
         y += lineHeight;
     });
 
-    // Source uses Glacial Indifference.
+    ctx.restore();
+
+    // Draw name OUTSIDE the quote clipping area.
     if (sourceText) {
         const sourceSize = Math.max(13, Math.min(nameSize, 26));
+
+        ctx.save();
+        ctx.fillStyle = "#fff";
         ctx.font = `400 ${sourceSize}px "Glacial Indifference"`;
         ctx.textAlign = "center";
+        ctx.textBaseline = "top";
         ctx.fillText(sourceText, centerX, 1118, 470);
+        ctx.restore();
     }
-
-    ctx.restore();
 }
 
 function drawCover(ctx, image, x, y, width, height) {
@@ -85,5 +100,6 @@ function drawCover(ctx, image, x, y, width, height) {
     const drawHeight = image.height * scale;
     const drawX = x + (width - drawWidth) / 2;
     const drawY = y + (height - drawHeight) / 2;
+
     ctx.drawImage(image, drawX, drawY, drawWidth, drawHeight);
 }
